@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaiP 智能聊天室 - 登录</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-icon">💬</div>
+                <h1 class="app-title">DaiP 智能聊天室</h1>
+                <p class="app-subtitle">畅享实时沟通，连接你我</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="nickname">昵称</label>
+                    <input 
+                        type="text" 
+                        id="nickname" 
+                        name="nickname" 
+                        placeholder="请输入您的昵称" 
+                        required 
+                        autocomplete="off"
+                        maxlength="20"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="server">服务器地址</label>
+                    <select 
+                        id="server" 
+                        name="server" 
+                        class="server-select"
+                    >
+                        <option value="{{ config['server']['host'] }}:{{ config['server']['port'] }}" selected>
+                            {{ config['server']['host'] }}:{{ config['server']['port'] }} (默认)
+                        </option>
+                        <option value="custom">手动输入...</option>
+                    </select>
+                    <input 
+                        type="text" 
+                        id="serverCustom" 
+                        name="serverCustom" 
+                        placeholder="请输入服务器地址（host:port）" 
+                        class="server-custom-input"
+                        style="display: none; margin-top: 8px;"
+                    >
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text">进入聊天室</span>
+                    <span class="btn-loader" style="display: none;">●</span>
+                </button>
+            </form>
+            
+            <div id="errorToast" class="toast error-toast" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <script type="module" src="/static/js/login.js"></script>
+</body>
+</html>
+
